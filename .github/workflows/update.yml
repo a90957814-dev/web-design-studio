@@ -15,7 +15,12 @@ jobs:
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           mkdir -p "$RUNNER_TEMP/r"
-          [ -f update-report.md ] || { echo "바뀐 것이 없어요"; exit 0; }
+          old() { gh issue list --state open --app github-actions --search "디자인 스킬 업데이트 in:title" --json number -q '.[0].number'; }
+          if [ ! -f update-report.md ]; then
+            echo "바뀐 것이 없어요"; i=$(old)
+            if [ -n "$i" ]; then gh issue close "$i" --comment "반영이 끝나서 닫아요."; fi
+            exit 0
+          fi
           mv update-report.md "$RUNNER_TEMP/r/body.md"
           git add -A
           if git diff --cached --quiet; then cat "$RUNNER_TEMP/r/body.md"; exit 1; fi # 전부 실패했으면 빨간불로 알린다
@@ -29,5 +34,5 @@ jobs:
           gh pr create --head update-skills --base main --title "디자인 스킬 업데이트" --body-file "$RUNNER_TEMP/r/body.md" && exit 0
           # 저장소 설정에서 자동 승인 요청이 막혀 있으면 이슈로 알린다
           printf '\n\n[여기를 눌러 승인 요청 만들기](https://github.com/%s/compare/main...update-skills?expand=1)\n' "$GITHUB_REPOSITORY" >> "$RUNNER_TEMP/r/body.md"
-          i=$(gh issue list --state open --search "디자인 스킬 업데이트 in:title" --json number -q '.[0].number')
+          i=$(old)
           if [ -n "$i" ]; then gh issue edit "$i" --body-file "$RUNNER_TEMP/r/body.md"; else gh issue create --title "디자인 스킬 업데이트" --body-file "$RUNNER_TEMP/r/body.md"; fi
