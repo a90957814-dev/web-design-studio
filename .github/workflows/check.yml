@@ -1,0 +1,29 @@
+name: 검사와 앱용 ZIP
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - run: python3 -m unittest discover tests
+      - run: python3 scripts/check.py
+      - run: node --check plugins/web-design-studio/skills/design/preview/preview.mjs
+  zip:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    concurrency: zip
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - run: python3 scripts/pack.py web-design-studio.zip
+      - env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+        run: |
+          gh release view app >/dev/null 2>&1 || gh release create app --title "클로드 앱용 ZIP" --notes "클로드 앱에 올리는 파일이에요. 스킬이 바뀔 때마다 새로 만들어져요."
+          gh release upload app web-design-studio.zip --clobber

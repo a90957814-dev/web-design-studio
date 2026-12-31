@@ -1,0 +1,102 @@
+{
+  "checked": "2026-12-31",
+  "note": "조건만 통과한 목록. 내용은 검토하지 않았다.",
+  "skills": [
+    {
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "stars": 213953,
+      "license": "저장소 확인",
+      "using": true,
+      "found": "2026-12-31"
+    },
+    {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "stars": 177126,
+      "license": "MIT",
+      "using": false,
+      "found": "2026-12-31"
+    },
+    {
+      "repo": "Leonxlnx/taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "stars": 135768,
+      "license": "MIT",
+      "using": false,
+      "found": "2026-12-31"
+    },
+    {
+      "repo": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "stars": 134495,
+      "license": "Apache-2.0",
+      "using": true,
+      "found": "2026-12-31"
+    },
+    {
+      "repo": "Nutlope/hallmark",
+      "url": "https://github.com/Nutlope/hallmark",
+      "stars": 73955,
+      "license": "MIT",
+      "using": true,
+      "found": "2026-12-31"
+    },
+    {
+      "repo": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills",
+      "stars": 69601,
+      "license": "MIT",
+      "using": true,
+      "found": "2026-12-31"
+    },
+    {
+      "repo": "heydamir/unslop",
+      "url": "https://github.com/heydamir/unslop",
+      "stars": 35876,
+      "license": "CC-BY-4.0",
+      "using": true,
+      "found": "2026-12-31"
+    },
+    {
+      "repo": "greensock/gsap-skills",
+      "url": "https://github.com/greensock/gsap-skills",
+      "stars": 20791,
+      "license": "MIT",
+      "using": true,
+      "found": "2026-12-31"
+    },
+    {
+      "repo": "dickwu/apple-design-skill",
+      "url": "https://github.com/dickwu/apple-design-skill",
+      "stars": 10542,
+      "license": "MIT",
+      "using": false,
+      "found": "2026-12-31"
+    },
+    {
+      "repo": "nateherkai/scroll-craft",
+      "url": "https://github.com/nateherkai/scroll-craft",
+      "stars": 6841,
+      "license": "MIT",
+      "using": false,
+      "found": "2026-12-31"
+    },
+    {
+      "repo": "LottieFiles/motion-design-skill",
+      "url": "https://github.com/LottieFiles/motion-design-skill",
+      "stars": 5350,
+      "license": "MIT",
+      "using": false,
+      "found": "2026-12-31"
+    },
+    {
+      "repo": "zanwei/design-dna",
+      "url": "https://github.com/zanwei/design-dna",
+      "stars": 2393,
+      "license": "MIT",
+      "using": true,
+      "found": "2026-12-31"
+    }
+  ]
+}

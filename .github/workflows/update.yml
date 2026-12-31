@@ -1,0 +1,33 @@
+name: 쓰는 스킬 업데이트
+on:
+  schedule: [{ cron: "47 0 * * 1" }] # 월요일 오전 9시 47분(한국)
+  workflow_dispatch:
+permissions: { contents: write, pull-requests: write, issues: write }
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: python3 scripts/sync.py --latest
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+      - run: python3 -m unittest discover tests && python3 scripts/check.py
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p "$RUNNER_TEMP/r"
+          [ -f update-report.md ] || { echo "바뀐 것이 없어요"; exit 0; }
+          mv update-report.md "$RUNNER_TEMP/r/body.md"
+          git add -A
+          if git diff --cached --quiet; then cat "$RUNNER_TEMP/r/body.md"; exit 1; fi # 전부 실패했으면 빨간불로 알린다
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C update-skills
+          git commit -m "디자인 스킬 원본 업데이트"
+          git push -f origin update-skills
+          n=$(gh pr list --head update-skills --state open --json number -q '.[0].number')
+          if [ -n "$n" ]; then gh pr edit "$n" --body-file "$RUNNER_TEMP/r/body.md"; exit 0; fi
+          gh pr create --head update-skills --base main --title "디자인 스킬 업데이트" --body-file "$RUNNER_TEMP/r/body.md" && exit 0
+          # 저장소 설정에서 자동 승인 요청이 막혀 있으면 이슈로 알린다
+          printf '\n\n[여기를 눌러 승인 요청 만들기](https://github.com/%s/compare/main...update-skills?expand=1)\n' "$GITHUB_REPOSITORY" >> "$RUNNER_TEMP/r/body.md"
+          i=$(gh issue list --state open --search "디자인 스킬 업데이트 in:title" --json number -q '.[0].number')
+          if [ -n "$i" ]; then gh issue edit "$i" --body-file "$RUNNER_TEMP/r/body.md"; else gh issue create --title "디자인 스킬 업데이트" --body-file "$RUNNER_TEMP/r/body.md"; fi

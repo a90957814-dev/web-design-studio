@@ -1,0 +1,4 @@
+.design-studio/
+__pycache__/
+*.zip
+update-report.md

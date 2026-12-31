@@ -1,0 +1,116 @@
+[
+  {
+    "id": "frontend-design",
+    "repo": "anthropics/skills",
+    "sha": "719bc4d770751e89b8937629f83a2f87bcdef070",
+    "license": "Apache-2.0",
+    "license_path": "skills/frontend-design/LICENSE.txt",
+    "credit": "Anthropic",
+    "files": {
+      "skills/frontend-design/SKILL.md": "frontend-design.md"
+    }
+  },
+  {
+    "id": "impeccable",
+    "repo": "pbakaus/impeccable",
+    "sha": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
+    "license": "Apache-2.0",
+    "license_path": "LICENSE",
+    "credit": "Paul Bakaus",
+    "files": {
+      "plugin/skills/impeccable/reference/adapt.md": "impeccable/adapt.md",
+      "plugin/skills/impeccable/reference/animate.md": "impeccable/animate.md",
+      "plugin/skills/impeccable/reference/bolder.md": "impeccable/bolder.md",
+      "plugin/skills/impeccable/reference/clarify.md": "impeccable/clarify.md",
+      "plugin/skills/impeccable/reference/colorize.md": "impeccable/colorize.md",
+      "plugin/skills/impeccable/reference/craft-floor.md": "impeccable/craft-floor.md",
+      "plugin/skills/impeccable/reference/critique-rubric.md": "impeccable/critique-rubric.md",
+      "plugin/skills/impeccable/reference/delight.md": "impeccable/delight.md",
+      "plugin/skills/impeccable/reference/distill.md": "impeccable/distill.md",
+      "plugin/skills/impeccable/reference/harden.md": "impeccable/harden.md",
+      "plugin/skills/impeccable/reference/layout.md": "impeccable/layout.md",
+      "plugin/skills/impeccable/reference/mode-operate.md": "impeccable/mode-operate.md",
+      "plugin/skills/impeccable/reference/mode-persuade.md": "impeccable/mode-persuade.md",
+      "plugin/skills/impeccable/reference/mode-read.md": "impeccable/mode-read.md",
+      "plugin/skills/impeccable/reference/quieter.md": "impeccable/quieter.md",
+      "plugin/skills/impeccable/reference/typeset.md": "impeccable/typeset.md"
+    }
+  },
+  {
+    "id": "motion",
+    "repo": "emilkowalski/skills",
+    "sha": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+    "license": "MIT",
+    "license_path": "LICENSE",
+    "credit": "Emil Kowalski",
+    "files": {
+      "skills/choreograph/SKILL.md": "motion/choreograph.md",
+      "skills/choreograph/RECIPES.md": "motion/choreograph-recipes.md",
+      "skills/emil-design-eng/SKILL.md": "motion/design-engineering.md",
+      "skills/emil-design-eng/RECIPES.md": "motion/recipes.md",
+      "skills/emil-design-eng/TECHNIQUES.md": "motion/techniques.md",
+      "skills/improve-animations/PERFORMANCE.md": "motion/performance.md",
+      "skills/improve-animations/RULES.md": "motion/review-rules.md"
+    }
+  },
+  {
+    "id": "gsap",
+    "repo": "greensock/gsap-skills",
+    "sha": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+    "license": "MIT",
+    "license_path": "LICENSE",
+    "credit": "GreenSock",
+    "files": {
+      "skills/gsap-core/SKILL.md": "gsap/core.md",
+      "skills/gsap-scrolltrigger/SKILL.md": "gsap/scrolltrigger.md",
+      "skills/gsap-timeline/SKILL.md": "gsap/timeline.md"
+    }
+  },
+  {
+    "id": "hallmark",
+    "repo": "Nutlope/hallmark",
+    "sha": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+    "license": "MIT",
+    "license_path": "LICENSE",
+    "credit": "Hallmark contributors",
+    "files": {
+      "skills/hallmark/references/craft.md": "hallmark/craft.md",
+      "skills/hallmark/references/dark-mode.md": "hallmark/dark-mode.md",
+      "skills/hallmark/references/data-viz.md": "hallmark/data-viz.md",
+      "skills/hallmark/references/interaction-and-states.md": "hallmark/interaction-and-states.md",
+      "skills/hallmark/references/layout.md": "hallmark/layout.md",
+      "skills/hallmark/references/microinteractions.md": "hallmark/microinteractions.md",
+      "skills/hallmark/references/responsive.md": "hallmark/responsive.md",
+      "skills/hallmark/references/scroll-choreography.md": "hallmark/scroll-choreography.md"
+    }
+  },
+  {
+    "id": "unslop",
+    "repo": "heydamir/unslop",
+    "sha": "86c7e48a902b3ebab404a79489efdf16ae068773",
+    "license": "CC-BY-4.0",
+    "license_path": "LICENSE",
+    "credit": "unslop by Damir Sokolovsky (@heydamir), https://x.com/heydamir",
+    "files": {
+      "skills/unslop/SKILL.md": "unslop/guide.md",
+      "skills/unslop/references/cjk.md": "unslop/cjk.md",
+      "skills/unslop/references/effects.md": "unslop/effects.md",
+      "skills/unslop/references/signs.md": "unslop/signs.md",
+      "skills/unslop/references/tokens.md": "unslop/tokens.md",
+      "skills/unslop/references/visuals.md": "unslop/visuals.md"
+    }
+  },
+  {
+    "id": "design-dna",
+    "repo": "zanwei/design-dna",
+    "sha": "593e39bc9e3652734653bd75544a333d7d43615e",
+    "license": "MIT",
+    "license_path": "LICENSE",
+    "credit": "the design-dna authors",
+    "files": {
+      "SKILL.md": "design-dna/guide.md",
+      "references/schema.md": "design-dna/schema.md",
+      "references/generation-guide.md": "design-dna/generation-guide.md"
+    }
+  }
+]
