@@ -112,5 +112,10 @@ function open(url) {
     p.on("error", () => run("rundll32.exe", ["url.dll,FileProtocolHandler", url]));
     return p;
   }
-  run(process.platform === "darwin" ? "open" : "xdg-open", [url]);
+  if (process.platform === "darwin") {
+    const p = spawn("osascript", ["-l", "JavaScript", path.join(here, "window.js"), `${url}&side=1`], { stdio: "ignore" });
+    p.on("error", () => run("open", [url])); p.on("exit", c => { if (c !== 0) run("open", [url]); });
+    return p;
+  }
+  run("xdg-open", [url]);
 }

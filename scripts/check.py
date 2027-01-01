@@ -32,7 +32,7 @@ MAIL = r"[\w.+-]+@(?:gmail|naver|daum|kakao|hanmail|outlook|hotmail|icloud)\.\w+
 for f in files:
     p = ROOT / f
     if not p.is_file(): continue
-    need(p.suffix.lower() in {".md", ".json", ".py", ".mjs", ".ps1", ".html", ".yml", ".txt", ""} or p.name == ".gitignore", f"{f}: 올리지 않는 종류")
+    need(p.suffix.lower() in {".md", ".json", ".py", ".mjs", ".js", ".ps1", ".html", ".yml", ".txt", ""} or p.name == ".gitignore", f"{f}: 올리지 않는 종류")
     t = p.read_text(encoding="utf-8", errors="replace"); own = not f.startswith(("licenses/", REFS.relative_to(ROOT).as_posix()))
     if f != "scripts/check.py": need(not re.search(SECRET, t), f"{f}: PC 주소나 열쇠처럼 보이는 글")
     if own: need(not re.search(MAIL, t), f"{f}: 이메일")
